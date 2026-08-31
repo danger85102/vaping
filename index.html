@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Break the Puff — an interactive vaping and nicotine awareness experience.">
+<title>BREAK THE PUFF — Awareness</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070809;--panel:#101214;--panel2:#15181b;--text:#f5f7f8;--muted:#9ca3aa;--red:#ff4d4d;--orange:#ff9f43;--cyan:#55e6ff;--line:#252a2e;--max:1180px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;overflow-x:hidden}a{color:inherit;text-decoration:none}button,input,select{font:inherit}button{cursor:pointer}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle at 75% 15%,rgba(85,230,255,.06),transparent 30%),radial-gradient(circle at 15% 45%,rgba(255,77,77,.055),transparent 28%);z-index:-2}
+nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);width:min(calc(100% - 28px),1160px);padding:12px 16px;border:1px solid rgba(255,255,255,.1);background:rgba(10,12,14,.72);backdrop-filter:blur(18px);border-radius:18px;z-index:50;display:flex;align-items:center;justify-content:space-between}
+.logo{font-weight:900;letter-spacing:-.06em;line-height:.82;font-size:20px}.logo span{display:block}.logo i{color:var(--red);font-style:normal}
+.navlinks{display:flex;gap:20px;color:#b9bec4;font-size:13px}.navlinks a:hover{color:#fff}.navcta,.primary{border:0;background:#fff;color:#090a0b;padding:12px 17px;border-radius:999px;font-weight:800;font-size:13px}.menu{display:none;background:none;border:0;color:#fff;font-size:24px}
+.wrap{max-width:var(--max);margin:auto;padding:0 24px}.hero{min-height:100vh;display:grid;place-items:center;position:relative;padding-top:80px;overflow:hidden}
+.hero-inner{width:100%;text-align:center;position:relative;z-index:2}.eyebrow{color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;margin-bottom:22px}
+h1{font-family:"Space Grotesk",sans-serif;font-size:clamp(54px,9vw,124px);line-height:.86;letter-spacing:-.075em;margin:0 auto;max-width:1050px}
+h1 .accent{color:var(--red)}.hero p{max-width:650px;margin:28px auto;color:#b4bbc1;font-size:17px;line-height:1.7}.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}.secondary{border:1px solid #34393e;background:rgba(255,255,255,.04);color:#fff;padding:12px 17px;border-radius:999px;font-weight:700}
+.cloud{position:absolute;inset:0;overflow:hidden;z-index:0}.smoke{position:absolute;width:420px;height:420px;border-radius:50%;filter:blur(45px);opacity:.12;background:#dce6e9;animation:float 9s ease-in-out infinite}.s1{left:8%;top:30%}.s2{right:3%;top:20%;width:520px;height:520px;animation-delay:-4s}.s3{left:42%;bottom:-25%;width:300px;height:300px;animation-delay:-2s}
+@keyframes float{50%{transform:translate(50px,-35px) scale(1.12);opacity:.18}}
+section{padding:110px 0}.section-head{display:flex;justify-content:space-between;gap:30px;align-items:end;margin-bottom:42px}.kicker{color:var(--red);font-size:12px;font-weight:900;letter-spacing:.16em;text-transform:uppercase}.section-head h2{font-family:"Space Grotesk";font-size:clamp(38px,5vw,70px);line-height:.95;letter-spacing:-.06em;margin:10px 0 0;max-width:760px}.section-head p{color:var(--muted);max-width:420px;line-height:1.65}
+.trap{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}.timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.step{padding:24px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,#111416,#0c0e10);min-height:150px;text-align:left;transition:.25s}.step:hover,.step.active{border-color:#4a5056;transform:translateY(-3px)}.num{font-size:11px;color:var(--red);font-weight:900}.step h3{margin:25px 0 8px;font-size:19px}.step p{color:#90979d;font-size:13px;line-height:1.55;margin:0}.reveal{border-radius:28px;padding:35px;background:radial-gradient(circle at 80% 10%,rgba(255,77,77,.2),transparent 35%),#101214;border:1px solid var(--line);min-height:315px;display:flex;flex-direction:column;justify-content:end}.reveal .big{font-family:"Space Grotesk";font-size:52px;letter-spacing:-.06em;margin-bottom:10px}.reveal p{color:#aab1b7;line-height:1.65;max-width:440px}
+.quiz,.calculator{border:1px solid var(--line);background:#0d0f11;border-radius:30px;padding:clamp(24px,5vw,50px)}.quiztop{display:flex;justify-content:space-between;color:#7e878f;font-size:13px}.question{font-family:"Space Grotesk";font-size:clamp(28px,4vw,54px);letter-spacing:-.05em;max-width:900px;margin:55px 0 35px}.answers{display:grid;grid-template-columns:1fr 1fr;gap:12px}.answer{padding:20px;border-radius:16px;border:1px solid #30353a;background:#14171a;color:#fff;text-align:left;font-weight:800}.answer:hover{border-color:#70777e}.answer.correct{border-color:#59d98e;background:rgba(89,217,142,.08)}.answer.wrong{border-color:var(--red);background:rgba(255,77,77,.08)}.feedback{min-height:50px;margin-top:18px;color:#aeb5ba;line-height:1.6}.next{display:none;margin-top:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{border:1px solid var(--line);border-radius:24px;padding:28px;background:linear-gradient(145deg,#111416,#0b0d0f);transition:.25s}.card:hover{transform:translateY(-4px);border-color:#444b51}.card .icon{font-size:25px;margin-bottom:35px}.card h3{font-size:21px;margin:0 0 10px}.card p{color:#929aa1;line-height:1.65;font-size:14px;margin:0}.card button{margin-top:20px;background:none;color:var(--cyan);border:0;padding:0;font-weight:800}
+.calgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.field label{display:block;color:#9ba2a8;font-size:12px;font-weight:800;margin-bottom:8px;text-transform:uppercase;letter-spacing:.08em}.field input,.field select{width:100%;padding:16px;background:#080a0b;border:1px solid #2a3034;border-radius:14px;color:#fff;outline:none}.field input:focus,.field select:focus{border-color:var(--cyan)}.result{margin-top:25px;padding:25px;border-radius:20px;background:#14171a;border:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.result small{color:#858d94}.result strong{display:block;font-family:"Space Grotesk";font-size:34px;margin-top:7px;letter-spacing:-.05em}.estimate{color:#707980;font-size:12px;margin-top:12px}
+.nicotine-result{margin-top:25px;padding:25px;border-radius:20px;background:#14171a;border:1px solid var(--line)}
+.nicotine-result .nr-main{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.nicotine-result small{color:#858d94}
+.nicotine-result strong{display:block;font-family:"Space Grotesk";font-size:34px;margin-top:7px;letter-spacing:-.05em}
+.nicotine-note{color:#707980;font-size:12px;line-height:1.6;margin-top:14px}
+.range-row{display:flex;align-items:center;gap:12px;margin-top:14px;color:#90979d;font-size:12px}
+.range-row input{flex:1;accent-color:var(--red)}
+.badge{display:inline-block;padding:7px 10px;border:1px solid #3a4146;border-radius:999px;color:#c3c9ce;font-size:11px;font-weight:800;margin-top:14px}
+@media(max-width:800px){.nicotine-result .nr-main{grid-template-columns:1fr}}
+
+.bodygrid{display:grid;grid-template-columns:.8fr 1.2fr;gap:18px}.bodymap{min-height:510px;border:1px solid var(--line);border-radius:28px;display:grid;place-items:center;background:radial-gradient(circle,rgba(85,230,255,.08),transparent 55%),#0d0f11;position:relative}.human{font-size:210px;filter:grayscale(1);opacity:.7}.hotspot{position:absolute;border:1px solid #41484e;background:#141719;color:#fff;border-radius:999px;padding:9px 13px;font-size:12px;font-weight:800}.hs1{top:18%;left:55%}.hs2{top:39%;left:22%}.hs3{top:49%;right:16%}.hs4{bottom:24%;left:51%}.hs5{bottom:8%;right:15%}.bodyinfo{border:1px solid var(--line);border-radius:28px;padding:35px;background:#101214}.bodyinfo h3{font-family:"Space Grotesk";font-size:45px;letter-spacing:-.06em;margin:0 0 14px}.bodyinfo p{color:#a4abb1;line-height:1.75}.source{font-size:11px;color:#697178;margin-top:28px}.source a{color:#aeb6bd;text-decoration:underline}
+footer{border-top:1px solid var(--line);padding:45px 0 60px;color:#777f86;font-size:13px}.footerin{display:flex;justify-content:space-between;gap:20px}.footerlinks{display:flex;gap:18px}.footerlinks a:hover{color:#fff}.modal{position:fixed;inset:0;background:rgba(0,0,0,.75);backdrop-filter:blur(12px);display:none;place-items:center;z-index:100;padding:20px}.modal.show{display:grid}.modalbox{max-width:620px;width:100%;background:#101214;border:1px solid #353b40;border-radius:25px;padding:32px}.close{float:right;border:0;background:none;color:#fff;font-size:25px}.modalbox h3{font-family:"Space Grotesk";font-size:38px;letter-spacing:-.05em;margin:10px 0}.modalbox p{color:#a7afb5;line-height:1.7}
+.reveal-on{opacity:0;transform:translateY(24px);transition:.7s}.reveal-on.visible{opacity:1;transform:none}
+@media(max-width:800px){.navlinks,.navcta{display:none}.menu{display:block}.navlinks.open{display:flex;position:absolute;top:65px;left:0;right:0;flex-direction:column;padding:18px;background:#101214;border:1px solid var(--line);border-radius:16px}.trap,.bodygrid,.calgrid{grid-template-columns:1fr}.timeline,.grid3{grid-template-columns:1fr}.answers{grid-template-columns:1fr}.result{grid-template-columns:1fr}.section-head{display:block}.section-head p{margin-top:18px}.footerin{display:block}.footerlinks{margin-top:18px;flex-wrap:wrap}.bodymap{min-height:390px}.human{font-size:155px}.hotspot{font-size:10px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav>
+  <a class="logo" href="#home"><span>BREAK</span><span>THE <i>PUFF</i></span></a>
+  <div class="navlinks" id="navlinks">
+    <a href="#trap">The Trap</a><a href="#facts">Facts</a><a href="#quiz">Quiz</a><a href="#tracker">Puff Tracker</a><a href="#nicotine">Nicotine Tracker</a><a href="#help">Get Help</a>
+  </div>
+  <a class="navcta" href="#quiz">Start Challenge</a><button class="menu" id="menu" aria-label="Open menu">☰</button>
+</nav>
+
+<main id="home">
+<section class="hero">
+ <div class="cloud"><div class="smoke s1"></div><div class="smoke s2"></div><div class="smoke s3"></div></div>
+ <div class="wrap hero-inner reveal-on">
+   <div class="eyebrow">An interactive nicotine awareness experience</div>
+   <h1>IT LOOKS LIKE A <span class="accent">TREND.</span><br>IT CAN BECOME AN ADDICTION.</h1>
+   <p>Think vaping is harmless? Take a minute to learn what can be behind the cloud — without hype, judgment, or scare tactics.</p>
+   <div class="actions"><a class="primary" href="#quiz">TAKE THE 60-SECOND CHALLENGE</a><a class="secondary" href="#facts">KNOW THE FACTS</a></div>
+ </div>
+</section>
+
+<section id="trap">
+<div class="wrap">
+ <div class="section-head reveal-on"><div><div class="kicker">01 / The trap</div><h2>How curiosity can turn into a routine.</h2></div><p>Understanding the path matters. Nicotine can be addictive, and repeated use can become difficult to control.</p></div>
+ <div class="trap">
+  <div class="timeline reveal-on" id="timeline">
+   <button class="step active" data-title="CURIOUS" data-text="Maybe you are simply curious. A friend offers it, a video makes it look normal, or you just want to know what it feels like."><span class="num">01</span><h3>Curious</h3><p>“Just wanted to try it.”</p></button>
+   <button class="step" data-title="FIRST PUFF" data-text="You tell yourself it is only once. For some people, that first experiment becomes repeated use."><span class="num">02</span><h3>First puff</h3><p>“It is only once.”</p></button>
+   <button class="step" data-title="NICOTINE" data-text="Many e-cigarettes contain nicotine, a highly addictive substance. Nicotine can affect the developing brain of young people."><span class="num">03</span><h3>Nicotine</h3><p>“I can stop whenever.”</p></button>
+   <button class="step" data-title="CRAVING" data-text="Repeated nicotine use can lead to cravings and withdrawal symptoms when nicotine is reduced or stopped."><span class="num">04</span><h3>Craving</h3><p>“I need another one.”</p></button>
+   <button class="step" data-title="HABIT" data-text="A behavior can become connected to routines, places, moods, or social situations."><span class="num">05</span><h3>Habit</h3><p>“It is part of my day.”</p></button>
+   <button class="step" data-title="DEPENDENCE" data-text="What started as curiosity can become dependence. Getting support can make quitting easier."><span class="num">06</span><h3>Dependence</h3><p>“Why is stopping so hard?”</p></button>
+  </div>
+  <div class="reveal reveal-on"><div class="kicker">What this stage means</div><div class="big" id="revealTitle">CURIOUS</div><p id="revealText">Maybe you are simply curious. A friend offers it, a video makes it look normal, or you just want to know what it feels like.</p></div>
+ </div>
+</div>
+</section>
+
+<section id="quiz">
+<div class="wrap">
+ <div class="section-head reveal-on"><div><div class="kicker">02 / Challenge</div><h2>How much do you really know?</h2></div><p>Five quick questions. Get immediate feedback and build your awareness score.</p></div>
+ <div class="quiz reveal-on">
+  <div class="quiztop"><span id="qcount">QUESTION 1 / 5</span><span id="score">SCORE 0</span></div>
+  <div class="question" id="question">Vape aerosol is just harmless water vapor.</div>
+  <div class="answers" id="answers"></div>
+  <div class="feedback" id="feedback" aria-live="polite"></div>
+  <button class="primary next" id="next">NEXT QUESTION →</button>
+ </div>
+</div>
+</section>
+
+<section id="facts">
+<div class="wrap">
+ <div class="section-head reveal-on"><div><div class="kicker">03 / No hype</div><h2>Facts worth knowing.</h2></div><p>Simple explanations based on public-health sources. No invented statistics.</p></div>
+ <div class="grid3">
+  <article class="card reveal-on"><div class="icon">🧠</div><h3>Nicotine can be addictive.</h3><p>Many e-cigarettes contain nicotine. Nicotine is highly addictive and can affect the developing brain.</p><button data-modal="nicotine">READ MORE →</button></article>
+  <article class="card reveal-on"><div class="icon">🌫️</div><h3>Aerosol isn't just water.</h3><p>Vape aerosol is not simply harmless water vapor. It can contain nicotine and other potentially harmful substances.</p><button data-modal="aerosol">READ MORE →</button></article>
+  <article class="card reveal-on"><div class="icon">🎯</div><h3>Appeal matters.</h3><p>Flavours, product design and marketing can make nicotine products more appealing to young people.</p><button data-modal="appeal">READ MORE →</button></article>
+ </div>
+</div>
+</section>
+
+<section id="tracker">
+<div class="wrap">
+ <div class="section-head reveal-on"><div><div class="kicker">04 / Puff estimate</div><h2>How many puffs add up?</h2></div><p>Use your own estimate. This calculator shows a count — it does not convert puffs into cigarettes.</p></div>
+ <div class="calculator reveal-on">
+  <div class="calgrid"><div class="field"><label for="puffs">Estimated puffs per day</label><input id="puffs" type="number" min="0" value="80"></div><div class="field"><label for="days">Number of days</label><input id="days" type="number" min="0" value="30"></div></div>
+  <div class="result"><div><small>DAILY</small><strong id="daily">80</strong></div><div><small>PER WEEK</small><strong id="weekly">560</strong></div><div><small>YOUR PERIOD</small><strong id="total">2,400</strong></div></div>
+  <div class="estimate">Estimate only. Actual exposure and nicotine delivery vary by device, liquid, concentration and individual use.</div>
+ </div>
+</div>
+</section>
+
+<section id="nicotine">
+<div class="wrap">
+ <div class="section-head reveal-on"><div><div class="kicker">05 / Nicotine tracker</div><h2>How much nicotine is in your routine?</h2></div><p>Enter the information from your vape or e-liquid label. The result is an estimated nicotine amount in the liquid used — not the exact amount absorbed by your body.</p></div>
+ <div class="calculator reveal-on">
+  <div class="calgrid">
+   <div class="field"><label for="nicConc">Nicotine concentration (mg/mL)</label><input id="nicConc" type="number" min="0" step="0.1" value="20"></div>
+   <div class="field"><label for="liquidDay">E-liquid used per day (mL)</label><input id="liquidDay" type="number" min="0" step="0.1" value="1"></div>
+   <div class="field"><label for="nicDays">Number of days</label><input id="nicDays" type="number" min="0" value="30"></div>
+   <div class="field"><label for="nicPuffs">Estimated puffs per day (optional)</label><input id="nicPuffs" type="number" min="0" value="80"></div>
+  </div>
+  <div class="nicotine-result">
+   <div class="nr-main">
+    <div><small>EST. NICOTINE IN LIQUID / DAY</small><strong id="nicDaily">20 mg</strong></div>
+    <div><small>EST. NICOTINE IN LIQUID / PERIOD</small><strong id="nicTotal">600 mg</strong></div>
+    <div><small>EST. AMOUNT / PUFF*</small><strong id="nicPuff">0.25 mg</strong></div>
+   </div>
+   <div class="badge" id="nicBadge">ESTIMATE — NOT ABSORBED DOSE</div>
+   <div class="nicotine-note">*This is a simple mathematical estimate based on the values entered. It is NOT a measurement of how much nicotine your body absorbs. Actual delivery and absorption vary with device power, liquid formulation, nicotine concentration, puff duration and individual use.</div>
+  </div>
+ </div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+ <div class="section-head reveal-on"><div><div class="kicker">06 / Why it starts</div><h2>Why do people begin?</h2></div><p>Understanding the reason is more useful than blaming the person.</p></div>
+ <div class="grid3">
+  <article class="card reveal-on"><div class="icon">👀</div><h3>Curiosity</h3><p>“I just wanted to try it.” Curiosity can be a powerful first step.</p></article>
+  <article class="card reveal-on"><div class="icon">👥</div><h3>Friends</h3><p>“Everyone around me was doing it.” Social pressure can make a choice feel normal.</p></article>
+  <article class="card reveal-on"><div class="icon">📱</div><h3>Social media</h3><p>Repeated exposure can make a behavior seem more common or harmless than it really is.</p></article>
+  <article class="card reveal-on"><div class="icon">🍓</div><h3>Flavours</h3><p>Flavours can make nicotine products more appealing, especially to young people.</p></article>
+  <article class="card reveal-on"><div class="icon">😮‍💨</div><h3>Stress</h3><p>Some people use nicotine when stressed. That does not make nicotine a safe stress solution.</p></article>
+  <article class="card reveal-on"><div class="icon">🚪</div><h3>Pressure</h3><p>Not wanting to feel left out can make saying “no” harder than it looks.</p></article>
+ </div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+ <div class="section-head reveal-on"><div><div class="kicker">07 / Explore</div><h2>What's behind the cloud?</h2></div><p>Tap a topic to explore the basics.</p></div>
+ <div class="bodygrid">
+  <div class="bodymap reveal-on"><div class="human" aria-hidden="true">🧍</div>
+   <button class="hotspot hs1" data-topic="brain">BRAIN</button><button class="hotspot hs2" data-topic="lungs">LUNGS</button><button class="hotspot hs3" data-topic="heart">HEART</button><button class="hotspot hs4" data-topic="mouth">MOUTH</button><button class="hotspot hs5" data-topic="money">MONEY</button>
+  </div>
+  <div class="bodyinfo reveal-on"><div class="kicker">Selected topic</div><h3 id="bodyTitle">BRAIN</h3><p id="bodyText">Nicotine is highly addictive and can affect brain development in young people. The brain continues developing into the mid-20s.</p><div class="source">Source: <a href="https://www.cdc.gov/tobacco/e-cigarettes/health-effects.html" target="_blank" rel="noopener">CDC — Health Effects of Vaping</a></div></div>
+ </div>
+</div>
+</section>
+
+<section id="help">
+<div class="wrap">
+ <div class="section-head reveal-on"><div><div class="kicker">08 / Support</div><h2>Ready to break the puff?</h2></div><p>Quitting nicotine can be difficult. Support and a plan can help.</p></div>
+ <div class="grid3">
+  <article class="card reveal-on"><div class="icon">🛑</div><h3>I want to quit.</h3><p>Start with a trusted health professional or a verified quit-support service in your country.</p><a href="https://www.cdc.gov/tobacco/campaign/tips/quit-smoking/index.html" target="_blank" rel="noopener" style="display:inline-block;margin-top:20px;color:var(--cyan);font-weight:800;font-size:13px">EXPLORE SUPPORT →</a></article>
+  <article class="card reveal-on"><div class="icon">🤝</div><h3>I want to help a friend.</h3><p>Listen without judging. Ask how they feel and encourage them to seek support if they want to quit.</p></article>
+  <article class="card reveal-on"><div class="icon">💡</div><h3>I'm not sure yet.</h3><p>That's okay. Start with accurate information and make your next decision an informed one.</p></article>
+ </div>
+ <div style="margin-top:50px;padding:45px;border:1px solid var(--line);border-radius:30px;text-align:center;background:radial-gradient(circle at center,rgba(255,77,77,.12),transparent 60%)" class="reveal-on">
+  <div class="kicker">Your next choice matters</div><h2 style="font-family:'Space Grotesk';font-size:clamp(42px,7vw,82px);letter-spacing:-.07em;line-height:.9;margin:18px 0">YOU DON'T HAVE TO BE<br>CONTROLLED BY A <span style="color:var(--red)">PUFF.</span></h2>
+  <a class="primary" href="#quiz">SHARE AWARENESS</a>
+ </div>
+</div>
+</section>
+
+<section id="sources">
+<div class="wrap">
+ <div class="section-head reveal-on"><div><div class="kicker">Sources</div><h2>No hype. No fake facts.</h2></div><p>Information on this page is general education, not medical advice.</p></div>
+ <div class="grid3">
+  <a class="card reveal-on" href="https://www.who.int/news-room/questions-and-answers/item/tobacco-e-cigarettes" target="_blank" rel="noopener"><h3>World Health Organization</h3><p>Questions and answers on tobacco and e-cigarettes.</p></a>
+  <a class="card reveal-on" href="https://www.cdc.gov/tobacco/e-cigarettes/health-effects.html" target="_blank" rel="noopener"><h3>CDC</h3><p>Health effects of vaping and e-cigarette use.</p></a>
+  <a class="card reveal-on" href="https://www.hhs.gov/surgeongeneral/reports-and-publications/youth-vaping/index.html" target="_blank" rel="noopener"><h3>U.S. Surgeon General</h3><p>Public-health information on youth vaping and nicotine.</p></a>
+ </div>
+</div>
+</section>
+</main>
+
+<footer><div class="wrap footerin"><div><div class="logo"><span>BREAK</span><span>THE <i>PUFF</i></span></div><p>Educational awareness experience about vaping and nicotine.</p></div><div class="footerlinks"><a href="#sources">Sources</a><a href="#help">Get Help</a><a href="#home">Back to top ↑</a></div></div></footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modalbox"><button class="close" id="close" aria-label="Close">×</button><div class="kicker">Know the facts</div><h3 id="modalTitle"></h3><p id="modalText"></p></div></div>
+
+<script>
+const steps=[...document.querySelectorAll('.step')], rt=document.getElementById('revealTitle'), rx=document.getElementById('revealText');
+steps.forEach(s=>s.addEventListener('click',()=>{steps.forEach(x=>x.classList.remove('active'));s.classList.add('active');rt.textContent=s.dataset.title;rx.textContent=s.dataset.text}));
+
+const qs=[
+ {q:'Vape aerosol is just harmless water vapor.',a:['MYTH','FACT'],c:0,e:'Vape aerosol is not simply harmless water vapor. It can contain nicotine and other potentially harmful substances.'},
+ {q:'Many e-cigarettes contain nicotine.',a:['MYTH','FACT'],c:1,e:'Many e-cigarettes contain nicotine, an addictive substance.'},
+ {q:'Nicotine can cause addiction.',a:['MYTH','FACT'],c:1,e:'Nicotine is highly addictive.'},
+ {q:'Flavours can make nicotine products more appealing to young people.',a:['MYTH','FACT'],c:1,e:'Public-health agencies identify flavours and marketing as factors that can increase appeal among young people.'},
+ {q:'Quitting nicotine can be difficult.',a:['MYTH','FACT'],c:1,e:'Dependence can make stopping difficult. Support can help.'}
+];
+let qi=0,score=0,answered=false; const qEl=document.getElementById('question'), aEl=document.getElementById('answers'), fEl=document.getElementById('feedback'), nEl=document.getElementById('next');
+function renderQ(){const x=qs[qi];document.getElementById('qcount').textContent=`QUESTION ${qi+1} / ${qs.length}`;document.getElementById('score').textContent=`SCORE ${score}`;qEl.textContent=x.q;aEl.innerHTML='';fEl.textContent='';nEl.style.display='none';answered=false;x.a.forEach((v,i)=>{const b=document.createElement('button');b.className='answer';b.textContent=v;b.onclick=()=>answer(i,b);aEl.appendChild(b)})}
+function answer(i,b){if(answered)return;answered=true;const x=qs[qi];[...aEl.children].forEach((el,j)=>{if(j===x.c)el.classList.add('correct');if(j===i&&i!==x.c)el.classList.add('wrong');el.disabled=true});if(i===x.c){score++;fEl.textContent='✓ Correct — '+x.e}else fEl.textContent='✕ Not quite — '+x.e;document.getElementById('score').textContent=`SCORE ${score}`;nEl.style.display='inline-block';nEl.textContent=qi===qs.length-1?'SEE MY RESULT →':'NEXT QUESTION →'}
+nEl.onclick=()=>{if(qi<qs.length-1){qi++;renderQ()}else{qEl.textContent=`YOUR AWARENESS SCORE: ${score}/${qs.length}`;aEl.innerHTML='';fEl.textContent=score>=4?'You have a strong awareness foundation. Keep sharing accurate information.': 'There is always more to learn. Use the sources below to dig deeper.';nEl.style.display='none';document.getElementById('qcount').textContent='CHALLENGE COMPLETE'}};
+renderQ();
+
+function calc(){const p=Math.max(0,Number(document.getElementById('puffs').value)||0),d=Math.max(0,Number(document.getElementById('days').value)||0);document.getElementById('daily').textContent=p.toLocaleString();document.getElementById('weekly').textContent=(p*7).toLocaleString();document.getElementById('total').textContent=(p*d).toLocaleString()}document.getElementById('puffs').addEventListener('input',calc);document.getElementById('days').addEventListener('input',calc);
+
+function nicCalc(){
+ const c=Math.max(0,Number(document.getElementById('nicConc').value)||0);
+ const ml=Math.max(0,Number(document.getElementById('liquidDay').value)||0);
+ const d=Math.max(0,Number(document.getElementById('nicDays').value)||0);
+ const p=Math.max(0,Number(document.getElementById('nicPuffs').value)||0);
+ const daily=c*ml, total=daily*d, perPuff=p?daily/p:0;
+ document.getElementById('nicDaily').textContent=daily.toLocaleString(undefined,{maximumFractionDigits:2})+' mg';
+ document.getElementById('nicTotal').textContent=total.toLocaleString(undefined,{maximumFractionDigits:2})+' mg';
+ document.getElementById('nicPuff').textContent=perPuff.toLocaleString(undefined,{maximumFractionDigits:3})+' mg';
+}
+['nicConc','liquidDay','nicDays','nicPuffs'].forEach(id=>document.getElementById(id).addEventListener('input',nicCalc)); nicCalc();
+
+const topics={brain:['BRAIN','Nicotine is highly addictive and can affect brain development in young people. The brain continues developing into the mid-20s.'],lungs:['LUNGS','Vape aerosol is not simply water vapor. It can contain nicotine and other substances that may be harmful when inhaled.'],heart:['HEART','Nicotine can affect the cardiovascular system. Vaping is not risk-free.'],mouth:['MOUTH','Vaping can affect oral health. If you have concerns about symptoms, speak with a qualified health professional.'],money:['MONEY','Repeated purchases can become a significant ongoing expense. Use the calculator above to see your own estimate.']};
+document.querySelectorAll('.hotspot').forEach(b=>b.addEventListener('click',()=>{const [t,p]=topics[b.dataset.topic];document.getElementById('bodyTitle').textContent=t;document.getElementById('bodyText').textContent=p}));
+
+const modal=document.getElementById('modal'), mt=document.getElementById('modalTitle'), mp=document.getElementById('modalText');const modalData={nicotine:['Nicotine can be addictive','Many e-cigarettes contain nicotine. Nicotine is highly addictive and can affect brain development in young people.'],aerosol:['Aerosol is not just water','E-cigarette aerosol is not simply harmless water vapor. It can contain nicotine and other potentially harmful substances.'],appeal:['Why appeal matters','Flavours, product design and marketing can make nicotine products more appealing to young people. Appearance and popularity do not make a product harmless.']};
+document.querySelectorAll('[data-modal]').forEach(b=>b.addEventListener('click',()=>{const x=modalData[b.dataset.modal];mt.textContent=x[0];mp.textContent=x[1];modal.classList.add('show')}));document.getElementById('close').onclick=()=>modal.classList.remove('show');modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('show')});
+
+const menu=document.getElementById('menu'),links=document.getElementById('navlinks');menu.onclick=()=>links.classList.toggle('open');links.querySelectorAll('a').forEach(a=>a.onclick=()=>links.classList.remove('open'));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')}),{threshold:.12});document.querySelectorAll('.reveal-on').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
